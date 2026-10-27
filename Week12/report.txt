@@ -1,0 +1,21 @@
+AUTOMATED LOG FILE CLEANUP USING BASH
+
+Objective
+This script automates the task of finding log files that have not been modified for more than seven days. It helps reduce unnecessary files in a selected directory.
+
+How the script works
+The script accepts a directory path from the user and checks that the directory exists. It uses the find command to search for regular files ending in .log that are older than seven days. By default, the script runs in preview mode and lists the files that would be deleted. Files are deleted only when the user explicitly adds the --delete option. Comments explain the main sections of the script.
+
+Error handling
+The script reports an error if the user does not provide a directory, the directory is invalid, or an unsupported option is entered. It also reports a failure if a file cannot be deleted, such as when permissions do not allow the operation. If no matching files are found, it displays a message instead of silently doing nothing.
+
+Testing
+1. Syntax check: Run `bash -n cleanup_logs.sh` to check for Bash syntax errors.
+2. Preview test: Run `./cleanup_logs.sh /tmp/log-cleanup-test` and confirm that matching old .log files are listed but not removed.
+3. Deletion test: After verifying the preview output, run `./cleanup_logs.sh /tmp/log-cleanup-test --delete` and confirm that only the listed old .log files are removed.
+4. Error test: Run the script with a nonexistent directory and confirm that it displays an error message.
+
+Conclusion
+The script demonstrates task automation with Bash, comments, input validation, and basic error handling. Preview mode reduces the risk of accidental deletion by allowing the user to inspect the files before choosing to remove them.
+
+
